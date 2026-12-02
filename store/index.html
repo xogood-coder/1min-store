@@ -2,236 +2,28 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>1분 인사이트 스토어 | 실전 금융·절세 웹앱</title>
-  <meta name="description" content="개인투자자와 직장인을 위한 실전 금융·절세 계산기 및 리포트 스토어. 무료로 바로 계산해 보고 필요한 분석만 골라 보세요." />
-  <meta property="og:title" content="1분 인사이트 스토어 | 실전 금융·절세 웹앱" />
-  <meta property="og:description" content="복잡한 세금·건보료·절세 시뮬레이션을 30초 만에 확인하는 실전 웹앱 모음" />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0b1220" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="refresh" content="0; url=../" />
+  <title>1분 인사이트 스토어로 이동합니다</title>
   <style>
-    :root {
-      --bg: #0b1020;
-      --card: rgba(20, 29, 54, 0.88);
-      --border: rgba(132, 169, 255, 0.18);
-      --text: #eef2ff;
-      --muted: #9aa7c7;
-      --gold: #f5c542;
-      --mint: #34d399;
-      --blue: #60a5fa;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
+    html, body { margin: 0; height: 100%; }
     body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: radial-gradient(circle at top right, #1b2550 0%, var(--bg) 55%, #070b16 100%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      display: flex; align-items: center; justify-content: center;
+      background: #0b1020; color: #eef2ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      text-align: center; padding: 24px;
     }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: calc(28px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom));
-    }
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.35);
-      color: var(--gold);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .hero {
-      margin-bottom: 26px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 5vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-    }
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .grid {
-      display: grid;
-      gap: 14px;
-    }
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .product-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(96, 165, 250, 0.45);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--mint);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-    }
-    .date-tag {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .title {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .desc {
-      margin: 0;
-      color: #c5d1ec;
-      font-size: 0.9rem;
-    }
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 4px;
-      flex-wrap: wrap;
-    }
-    .price-info {
-      font-size: 0.84rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #34d399, #10b981);
-      color: #052e21;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 11px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .cta-btn:hover {
-      filter: brightness(1.06);
-    }
-    .social-box {
-      margin-top: 26px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .social-box p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .ig-link {
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-    }
-    .ig-link:hover { text-decoration: underline; }
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    p { font-size: 0.95rem; line-height: 1.6; color: #9aa7c7; margin: 0; }
+    a { color: #60a5fa; font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="brand-bar">
-      <span class="brand-pill">✨ 1분 인사이트 · 디지털 스토어</span>
-      <a class="ig-link" href="https://www.instagram.com/soxoxo.xo/" target="_blank" rel="noopener">@soxoxo.xo →</a>
-    </div>
-
-    <section class="hero">
-      <h1>복잡한 돈·세금 계산,<br />30초 만에 끝내는 실전 웹앱</h1>
-      <p>무료로 먼저 직접 계산해 보고, 나에게 맞는 심화 리포트가 필요할 때만 잠금을 해제하세요. 매일 새로운 도구가 추가됩니다.</p>
-    </section>
-
-    <main class="grid" id="product-list">
-      <!-- PRODUCT_LIST_START -->
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-02 출시</span>
-        </div>
-        <h2 class="title">🧭 절세지도 — 연금저축·IRP·ISA 배분 계산기</h2>
-        <p class="desc">같은 돈을 연금저축·IRP·ISA·일반계좌 중 어디에 넣어야 10년 뒤 가장 많이 남을까? 세액공제 환급액과 계좌별 세후 자산을 나란히 비교하고, 3가지 배분 전략·은퇴 후 1,500만원 인출 설계까지 30초 만에 확인합니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 계산 무료 · Pro 리포트 14,900원</span>
-          <a class="cta-btn" href="../isa-pension-sim/">바로 써보기 →</a>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-01 출시</span>
-        </div>
-        <h2 class="title">💎 배당클리닉 — 배당소득 세금·건보료 계산기</h2>
-        <p class="desc">2026년 고배당기업 분리과세 vs 종합과세를 한 번에 비교하고, 피부양자 탈락 여부와 지역가입자 건보료 추가 부담까지 30초 만에 진단합니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 계산 무료 · Pro 리포트 14,900원</span>
-          <a class="cta-btn" href="../badang-clinic/">바로 써보기 →</a>
-        </div>
-      </article>
-      <!-- PRODUCT_LIST_END -->
-    </main>
-
-    <div class="social-box">
-      <p>매일 아침 9시 경제·AI 카드뉴스와 신규 도구가 업데이트됩니다.</p>
-      <a class="ig-link" href="https://www.instagram.com/soxoxo.xo/" target="_blank" rel="noopener">인스타그램 @soxoxo.xo 보기 →</a>
-    </div>
-
-    <footer>
-      1분 인사이트 디지털 스토어 · 본 도구는 정보 제공 목적이며 최종 세무·투자 판단은 전문가와 상의하시기 바랍니다.
-    </footer>
-  </div>
+  <p>스토어 주소가 바뀌었습니다.<br />
+    잠시 후 자동으로 이동합니다.<br /><br />
+    <a href="../">1분 인사이트 스토어 바로 가기 →</a>
+  </p>
+  <script>location.replace('../');</script>
 </body>
 </html>

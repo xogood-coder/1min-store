@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="피클 비서실" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="../icon-180.png" />
+  <link rel="icon" type="image/png" href="../icon-180.png" />
+  <title>피클 비서실 · 데일리 브리핑</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121a31;
+      --card: rgba(20, 29, 54, 0.86);
+      --card-border: rgba(132, 169, 255, 0.16);
+      --text: #eef2ff;
+      --muted: #98a6c9;
+      --accent: #4f8cff;
+      --magenta: #f472b6;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #1b2550 0%, var(--bg) 52%, #070b16 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      background: rgba(79, 140, 255, 0.14);
+      border: 1px solid rgba(79, 140, 255, 0.3);
+      color: #cfe0ff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(23, 33, 63, 0.94), rgba(13, 19, 38, 0.96));
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-card { grid-template-columns: 1fr; }
+    }
+
+    .room-box {
+      background: radial-gradient(circle at 50% 35%, rgba(79, 140, 255, 0.18), rgba(10, 14, 28, 0.9));
+      border: 1px solid rgba(244, 114, 182, 0.22);
+      border-radius: 18px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .room-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .room-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hotspot {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .hotspot:hover { opacity: 0.88; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .kpi:hover {
+      border-color: rgba(79, 140, 255, 0.45);
+      transform: translateY(-1px);
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: #b7c4e4;
+      margin-top: 3px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent), #7c5cff);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(79, 140, 255, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card.highlight {
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.28), var(--shadow);
+    }
+    .card.full { grid-column: 1 / -1; }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-green { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill-blue { background: rgba(79, 140, 255, 0.16); color: #9ec0ff; border: 1px solid rgba(79, 140, 255, 0.35); }
+    .pill-amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .pill-pink { background: rgba(244, 114, 182, 0.16); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.35); }
+
+    .quote-box {
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--green);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #d1fae5;
+      white-space: pre-line;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .item-desc {
+      margin-top: 5px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #c2cde8;
+    }
+
+    details {
+      margin-top: 6px;
+    }
+    summary {
+      cursor: pointer;
+      color: #9ec0ff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    a.ext {
+      display: inline-block;
+      margin-top: 7px;
+      color: #9ec0ff;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+    a.ext:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>✨ 피클 비서실</h1>
+          <p class="sub">데일리 브리핑 · 마켓 노트 대시보드</p>
+        </div>
+      </div>
+      <div class="meta-pill">
+        <span class="badge-dot"></span>
+        <span>최신 반영: 2026-12-02 09:00 KST · 매일 09:00 갱신</span>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="room-box">
+        <!-- 아이소메트릭 피클 비서실 SVG -->
+        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="김명의 아이소메트릭 비서실">
+          <defs>
+            <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e2b52"/>
+              <stop offset="100%" stop-color="#131c38"/>
+            </linearGradient>
+            <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#223160"/>
+              <stop offset="100%" stop-color="#162042"/>
+            </linearGradient>
+            <linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a274d"/>
+              <stop offset="100%" stop-color="#111936"/>
+            </linearGradient>
+            <filter id="magentaGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- 벽면 & 바닥 (아이소메트릭) -->
+          <polygon points="230,36 400,120 400,210 230,126" fill="url(#wallR)" stroke="#334880" stroke-width="1.2"/>
+          <polygon points="230,36 60,120 60,210 230,126" fill="url(#wallL)" stroke="#334880" stroke-width="1.2"/>
+          <polygon points="230,126 400,210 230,290 60,210" fill="url(#floorGrad)" stroke="#3c5599" stroke-width="1.5"/>
+
+          <!-- 창문 -->
+          <g class="hotspot" onclick="jumpTo('card-mer')">
+            <polygon points="265,68 355,112 355,168 265,124" fill="#0d152b" stroke="#60a5fa" stroke-width="2"/>
+            <line x1="310" y1="90" x2="310" y2="146" stroke="#3b5998" stroke-width="1.5"/>
+            <circle cx="290" cy="106" r="2" fill="#fde68a"/>
+            <circle cx="332" cy="118" r="1.5" fill="#93c5fd"/>
+            <circle cx="322" cy="134" r="1.8" fill="#f9a8d4"/>
+          </g>
+
+          <!-- 벽걸이 캘린더 / 일정 보드 -->
+          <g class="hotspot" onclick="jumpTo('card-threads')">
+            <polygon points="105,105 168,74 168,128 105,159" fill="#172346" stroke="#fbbf24" stroke-width="1.5"/>
+            <polygon points="105,105 168,74 168,87 105,118" fill="#fbbf24" opacity="0.85"/>
+            <line x1="115" y1="126" x2="155" y2="106" stroke="#93c5fd" stroke-width="2"/>
+            <line x1="115" y1="138" x2="148" y2="122" stroke="#f472b6" stroke-width="2"/>
+          </g>
+
+          <!-- 책상 (아이소메트릭) -->
+          <polygon points="150,185 245,138 320,175 225,222" fill="#2c3e73" stroke="#6c8cff" stroke-width="1.5"/>
+          <polygon points="150,185 225,222 225,244 150,207" fill="#1b274d"/>
+          <polygon points="225,222 320,175 320,197 225,244" fill="#141e3d"/>
+
+          <!-- 듀얼 모니터 (샤프슈터 차트) -->
+          <g class="hotspot" onclick="jumpTo('card-sharpshooter')">
+            <polygon points="195,165 250,138 250,172 195,199" fill="#091326" stroke="#34d399" stroke-width="1.8"/>
+            <polyline points="201,188 212,182 220,186 232,169 244,160" fill="none" stroke="#34d399" stroke-width="2.2"/>
+            <polygon points="256,138 296,158 296,188 256,168" fill="#091326" stroke="#60a5fa" stroke-width="1.6"/>
+            <line x1="263" y1="152" x2="288" y2="164" stroke="#93c5fd" stroke-width="2"/>
+            <line x1="263" y1="160" x2="284" y2="170" stroke="#f472b6" stroke-width="2"/>
+          </g>
+
+          <!-- 김명 (파란 몸 + 마젠타 글로우 + 핑크 귀/입 + 흰 눈) -->
+          <g class="hotspot" onclick="jumpTo('card-threads')" transform="translate(215, 195)">
+            <ellipse cx="0" cy="36" rx="22" ry="8" fill="rgba(0,0,0,0.4)"/>
+            <!-- 다리/발 -->
+            <circle cx="-12" cy="32" r="4" fill="#2563eb"/>
+            <circle cx="0" cy="34" r="4" fill="#2563eb"/>
+            <circle cx="12" cy="32" r="4" fill="#2563eb"/>
+            <!-- 귀 -->
+            <ellipse cx="-24" cy="4" rx="7" ry="11" transform="rotate(-18 -24 4)" fill="#f472b6"/>
+            <ellipse cx="24" cy="4" rx="7" ry="11" transform="rotate(18 24 4)" fill="#f472b6"/>
+            <!-- 본체 -->
+            <circle cx="0" cy="10" r="24" fill="#2563eb" stroke="#f472b6" stroke-width="2.5" filter="url(#magentaGlow)"/>
+            <!-- 큰 흰 눈 -->
+            <circle cx="-8" cy="7" r="6.5" fill="#ffffff"/>
+            <circle cx="8" cy="7" r="6.5" fill="#ffffff"/>
+            <circle cx="-7" cy="7" r="2.7" fill="#0f172a"/>
+            <circle cx="9" cy="7" r="2.7" fill="#0f172a"/>
+            <!-- 작은 입 -->
+            <path d="M -4 17 Q 0 21 4 17" fill="none" stroke="#f9a8d4" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- 투자 금고 / 서류함 -->
+          <g class="hotspot" onclick="jumpTo('card-investing')">
+            <polygon points="315,205 352,186 382,201 345,220" fill="#334880" stroke="#93c5fd" stroke-width="1.2"/>
+            <polygon points="315,205 345,220 345,252 315,237" fill="#1e2b52"/>
+            <polygon points="345,220 382,201 382,233 345,252" fill="#15203f"/>
+            <circle cx="363" cy="224" r="4" fill="#fbbf24"/>
+          </g>
+        </svg>
+        <div class="room-hint">방 안의 모니터·달력·금고·김명을 눌러 해당 카드로 바로 이동해 보세요</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi" onclick="jumpTo('card-sharpshooter')">
+          <div class="kpi-label">KODEX 레버리지(122630)</div>
+          <div class="kpi-value" style="color: var(--green);">기술적 반등 · 매도 없음</div>
+          <div class="kpi-sub">62,105원 저항 · 80,595원까지 열림</div>
+        </div>
+        <div class="kpi" onclick="jumpTo('card-mer')">
+          <div class="kpi-label">메르의 블로그</div>
+          <div class="kpi-value" style="color: #9ec0ff;">새 글 3편 요약</div>
+          <div class="kpi-sub">버핏 별세 · 앤트로픽 수급 · 머스크 연료전지</div>
+        </div>
+        <div class="kpi" onclick="jumpTo('card-investing')">
+          <div class="kpi-label">보안 · 개인 내역</div>
+          <div class="kpi-value" style="color: var(--amber);">앱에서만 확인</div>
+          <div class="kpi-sub">투자·연락·응모 내역 비공개 처리</div>
+        </div>
+        <div class="kpi" onclick="jumpTo('card-projects')">
+          <div class="kpi-label">자동 업데이트</div>
+          <div class="kpi-value" style="color: var(--magenta);">매일 09:00 KST</div>
+          <div class="kpi-sub">브리핑·콘텐츠·웹앱 일괄 반영</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="카테고리 필터">
+      <button class="tab active" data-filter="all">전체 보기</button>
+      <button class="tab" data-filter="briefing">아침 브리핑</button>
+      <button class="tab" data-filter="projects">채널 · 웹앱</button>
+      <button class="tab" data-filter="security">보안 안내</button>
+    </nav>
+
+    <main class="grid">
+      <article class="card full" id="card-sharpshooter" data-cat="briefing">
+        <div class="card-head">
+          <h2 class="card-title">📈 샤프슈터 KODEX 레버리지(122630) 전략</h2>
+          <span class="pill pill-green">12/02 주식브리핑</span>
+        </div>
+        <div class="quote-box">&lt;레버리지 ETF(122630)&gt;
+3영업일 동안 강하게 상승했지만 결국 최 말단에 위치한 원인점 11월 12일의 시가 62105원을 넘지 못하고 윗꼬리가 달려버렸음.
+아무리 음봉으로 만들어진 원인점이라고 해도 한번에 넘기는 쉽지 않았을 것.
+두 가지 중 하나의 조건이 만들어져야만 차트가 다시 살아 난다고 했었음.
+결국 열심히 올랐음에도 아직은 기술적 반등의 범주를 넘지 못했다는 것이며 차트가 살아나기 전까지는 쉽게 종목을 추가하기도 어려울 것.
+하락 쐐기형이 완성되었다는 점에서 두번째 하락 원인점인 10월 29일의 시가인 80595원까지는 상승이 열려 있음.
+하지만 설령 도달한다고 해도 매도는 하지 않을 생각.</div>
+        <div class="note">직전 매매 기준(11/23): 46,450원 70% 확대 완료 · 다음 기준가 43,450원(75% 확대 예정)</div>
+      </article>
+
+      <article class="card" id="card-mer" data-cat="briefing">
+        <div class="card-head">
+          <h2 class="card-title">📝 메르의 블로그 최신 요약</h2>
+          <span class="pill pill-blue">ranto28</span>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="item-top">
+              <span>🕯️ 워렌 버핏 선생님의 명복을 빕니다.</span>
+              <span class="pill pill-blue">12/02</span>
+            </div>
+            <div class="item-desc">버크셔 해서웨이가 2026년 12월 1일 워렌 버핏 명예회장의 별세(향년 96세)를 공식 발표. 올해 6월 낙상 골절 이후 신체 활동이 둔해졌으나 지난주까지도 그레그 에이블 CEO와 아이스크림을 먹으며 사업 이야기를 나눌 정도로 오랜 투병은 아니었고, 생전 '선생님'으로 기억되길 바랐던 점과 함께 애도를 전함.</div>
+            <a class="ext" href="https://blog.naver.com/ranto28/224500740013" target="_blank" rel="noopener">원문 보기 →</a>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>📊 앤트로픽 주가가 바닥을 찍고 올라오는 이유는?</span>
+              <span class="pill pill-blue">12/02</span>
+            </div>
+            <div class="item-desc">공모가(83달러) 아래인 73달러에서 반등해 110달러까지 오른 배경을 수급 관점으로 분석. 11/30 MSCI World 대형주 편입과 12월 러셀(11일)·FTSE(18일)·나스닥100(18일) 편입 기대로 연말까지 190억 달러 이상 패시브 매수 유입이 예상되지만, 12/15(3억300만 주, 약 333억 달러) 및 1월(5일·19일) 단계적 락업 해제가 맞물려 매수·매도 줄다리기 장세가 이어질 전망.</div>
+            <details>
+              <summary>배경·핵심 논리 자세히 보기</summary>
+              <div class="item-desc">
+                • MSCI 지수 연동 ETF 1,400개(2.8조 달러) 및 리밸런싱 차익거래(헤지펀드 선매수→패시브 펀드 인도) 작동<br/>
+                • JP모건 추산 나스닥100 편입 매수 수요만 127억 달러, 연말까지 주요 지수 총 매수 수요 190억 달러+ 추정<br/>
+                • 12/15 IPO 물량의 27%(3.03억 주, 333억 달러 상당) 락업 해제, 2027년 1/5(3.03억 주)·1/19(3.53억 주) 추가 해제 예정
+              </div>
+            </details>
+            <a class="ext" href="https://blog.naver.com/ranto28/224500694625" target="_blank" rel="noopener">원문 보기 →</a>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>⚡ 일론 머스크는 데이터센터에 태세전환을 했나?</span>
+              <span class="pill pill-blue">12/02</span>
+            </div>
+            <div class="item-desc">과거 멤피스 콜로서스 데이터센터를 122일 만에 짓기 위해 트레일러형 임시 가스터빈으로 환경규제 빈틈을 공략했던 머스크가, 연료전지를 '바보 전지'라 부르던 태도를 바꿔 텍사스 스타베이스 AI 데이터센터(스타마인드용)에 4.3GW 규모 연료전지(SOFC) 허가를 신청(11/30 블룸버그). 주민 반발·인허가 지연(특히 민주당 주지사 지역)이 GPU 미가동 손실로 이어지자, 초기 비용은 비싸도 오염·소음·물 사용이 적어 인허가가 쉬운 연료전지로 급선회.</div>
+            <details>
+              <summary>배경·핵심 논리 자세히 보기</summary>
+              <div class="item-desc">
+                • 오라클·오픈AI '프로젝트 주피터'(2.45GW, NOx 92%↓), 네비우스(뉴저지)에 이어 스페이스X도 원전 3기 이상(4.3GW) 연료전지 채택<br/>
+                • SOFC는 천연가스를 태우지 않고 전기화학 반응으로 발전해 '소규모 배출원(Minor Source)' 분류·빠른 인허가 가능<br/>
+                • 수조 원대 GPU를 전력 미확보로 놀리는 비용이 연료전지 설치비보다 훨씬 크다는 경제적 판단
+              </div>
+            </details>
+            <a class="ext" href="https://blog.naver.com/ranto28/224499688303" target="_blank" rel="noopener">원문 보기 →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card full" id="card-projects" data-cat="projects">
+        <div class="card-head">
+          <h2 class="card-title">🚀 09:00 자동화 채널 · 웹앱 상품</h2>
+          <span class="pill pill-blue">매일 09:00 KST 통일</span>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="item-top">
+              <span>💎 배당클리닉 (1호 웹앱 상품) · 데일리 웹앱 제작</span>
+              <span class="pill pill-green">매일 09:00</span>
+            </div>
+            <div class="item-desc">무료 배당·금융소득 종합과세 진단 + Pro 리포트 잠금 해제 웹앱 라이브 배포 완료 (Dodo KYC 승인 대기 중). 매일 09:00 신규 웹앱 1개씩 추가 배포.</div>
+            <a class="ext" href="../badang-clinic/" target="_blank" rel="noopener">배당클리닉 열기 →</a>
+            &nbsp;&nbsp;
+            <a class="ext" href="../" target="_blank" rel="noopener">스토어 허브 →</a>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <span>📱 1분 인사이트 · 경제·AI 인스타</span>
+              <span class="pill pill-green">매일 09:00</span>
+            </div>
+            <div class="item-desc">매일 아침 1분 카드뉴스 자동 제작·업로드 (Day 1 게시 완료, Day 2부터 09:00 실행).</div>
+            <a class="ext" href="https://www.instagram.com/soxoxo.xo/" target="_blank" rel="noopener">@soxoxo.xo 열기 →</a>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <span>🎵 Liv-ing 유튜브 · 인스타 릴스</span>
+              <span class="pill pill-blue">월~금 09:00</span>
+            </div>
+            <div class="item-desc">18~43세 중 세부 타겟을 겨냥한 신곡·0.5초 선행 가사 MV·쇼츠/릴스 제작 및 반응 분석.</div>
+            <a class="ext" href="https://www.youtube.com/@Liv-ing-w8o" target="_blank" rel="noopener">유튜브 @Liv-ing-w8o →</a>
+            &nbsp;&nbsp;
+            <a class="ext" href="https://www.instagram.com/liv_ing.26/" target="_blank" rel="noopener">인스타 @liv_ing.26 →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="card-investing" data-cat="security">
+        <div class="card-head">
+          <h2 class="card-title">🔒 개인 일정 · 자산 · 연락처</h2>
+          <span class="pill pill-amber">비공개 보호</span>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="item-top">
+              <span>개인정보 웹 미노출 원칙</span>
+              <span class="pill pill-green">적용 완료</span>
+            </div>
+            <div class="item-desc">보유 자산·조합 내역, 세무 일정, 지인 성함, 개인 응모 내역 등 민감한 정보는 공개 웹 대시보드에 싣지 않고 피클 앱 대화에서만 관리해요.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="card-threads" data-cat="security">
+        <div class="card-head">
+          <h2 class="card-title">🛡️ 대시보드 보안 설정</h2>
+          <span class="pill pill-green">점검 완료</span>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="item-top">
+              <span>검색엔진 색인 차단</span>
+              <span class="pill pill-green">적용됨</span>
+            </div>
+            <div class="item-desc">noindex 메타 태그로 검색엔진 색인을 막아 두었어요.</div>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <span>웹 대시보드 자동화 세팅</span>
+              <span class="pill pill-green">자동 반영 중</span>
+            </div>
+            <div class="item-desc">GitHub Pages 자동 배포 · 매일 반영 중. 매일 아침 9시 공개 브리핑 요약과 채널·웹앱 현황만 자동 업데이트 중.</div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      김명(Pickle AI) · 매일 아침 9시 정기 업데이트와 함께 최신화됩니다
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('main .card');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          if (filter === 'all' || card.dataset.cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    function jumpTo(id) {
+      document.querySelector('.tab[data-filter="all"]').click();
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('highlight');
+      setTimeout(() => target.classList.remove('highlight'), 1500);
+    }
+  </script>
+</body>
+</html>
