@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /store/
+Allow: /badang-clinic/
+Allow: /isa-pension-sim/
+Disallow: /$
+Disallow: /index.html
