@@ -45,13 +45,11 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(246,244,239,.88);bac
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;color:var(--muted);background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
 
-.hero{padding:52px 0 26px;text-align:center;position:relative}
-.hero:before{
-  content:"";position:absolute;inset:0 0 auto;height:100%;z-index:-1;
+.hero{padding:52px 0 26px;text-align:center;position:relative;
   background-image:linear-gradient(rgba(20,24,31,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,24,31,.045) 1px,transparent 1px);
   background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 10%,transparent 75%);
-  mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 10%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 8%,transparent 72%);
+  mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 8%,transparent 72%);
 }
 .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;color:var(--brand-2);background:var(--brand-soft);border:1px solid var(--brand-line);padding:6px 12px;border-radius:999px;margin-bottom:18px}
 h1{font-size:clamp(29px,5.4vw,47px);line-height:1.16;letter-spacing:-.05em;font-weight:850}
@@ -252,8 +250,6 @@ footer{margin-top:44px;border-top:1px solid var(--line);background:#fff}
   body{background:#fff;padding:0}
   .card,.kpi,.pro-card{box-shadow:none;break-inside:avoid}
   .grid-calc{grid-template-columns:1fr}
-  .locked .blur{filter:none;opacity:1;pointer-events:auto}
-  .lock-overlay{display:none!important}
 }
 </style>
 </head>
@@ -1177,7 +1173,7 @@ var CONFIG = {
     $('pYearTbl').querySelector('tbody').innerHTML = my.rows.map(function (r) {
       var best = r.saving > 0;
       return '<tr>' +
-        '<td class="name">' + (r.years === 1 ? '한 해에 모두' : r.years + '년 분산') + (best && r.years === 5 ? '' : '') + '</td>' +
+        '<td class="name">' + (r.years === 1 ? '한 해에 모두' : r.years + '년 분산') + '</td>' +
         '<td>' + cell(r.perGain) + '</td>' +
         '<td>' + cell(r.perTax) + '</td>' +
         '<td' + (r.years === 1 ? '' : ' class="pos"') + '>' + cell(r.totalTax) + '</td>' +
@@ -1315,7 +1311,10 @@ var CONFIG = {
 
   ['deduction', 'fee', 'dividends'].forEach(function (id) {
     $(id).addEventListener('input', render);
-    $(id).addEventListener('blur', render);
+    $(id).addEventListener('blur', function () {
+      render();
+      if (id === 'deduction') $(id).value = state.deduction;
+    });
   });
 
   /* ---------- 결제·코드 ---------- */
