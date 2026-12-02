@@ -338,18 +338,18 @@
       <div class="brand">
         <div>
           <h1>✨ 피클 비서실</h1>
-          <p class="sub">데일리 브리핑 · 마켓 노트 대시보드</p>
+          <p class="sub">날씨와 뉴스 · 자동화 · 레버리지 전략 · 블로그 요약</p>
         </div>
       </div>
       <div class="meta-pill">
         <span class="badge-dot"></span>
-        <span>최신 반영: 2026-12-02 09:00 KST · 매일 09:00 갱신</span>
+        <span>최신 반영: 2026-12-02 14:55 KST · 매일 09:00 갱신</span>
       </div>
     </header>
 
     <section class="hero-card">
       <div class="room-box">
-        <!-- 아이소메트릭 피클 비서실 SVG -->
+<!-- 아이소메트릭 피클 비서실 SVG -->
         <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="김명의 아이소메트릭 비서실">
           <defs>
             <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
@@ -379,7 +379,7 @@
           <polygon points="230,126 400,210 230,290 60,210" fill="url(#floorGrad)" stroke="#3c5599" stroke-width="1.5"/>
 
           <!-- 창문 -->
-          <g class="hotspot" onclick="jumpTo('card-mer')">
+          <g class="hotspot" onclick="jumpTo('card-blog')">
             <polygon points="265,68 355,112 355,168 265,124" fill="#0d152b" stroke="#60a5fa" stroke-width="2"/>
             <line x1="310" y1="90" x2="310" y2="146" stroke="#3b5998" stroke-width="1.5"/>
             <circle cx="290" cy="106" r="2" fill="#fde68a"/>
@@ -388,7 +388,7 @@
           </g>
 
           <!-- 벽걸이 캘린더 / 일정 보드 -->
-          <g class="hotspot" onclick="jumpTo('card-threads')">
+          <g class="hotspot" onclick="jumpTo('card-automation')">
             <polygon points="105,105 168,74 168,128 105,159" fill="#172346" stroke="#fbbf24" stroke-width="1.5"/>
             <polygon points="105,105 168,74 168,87 105,118" fill="#fbbf24" opacity="0.85"/>
             <line x1="115" y1="126" x2="155" y2="106" stroke="#93c5fd" stroke-width="2"/>
@@ -401,7 +401,7 @@
           <polygon points="225,222 320,175 320,197 225,244" fill="#141e3d"/>
 
           <!-- 듀얼 모니터 (레버리지 차트) -->
-          <g class="hotspot" onclick="jumpTo('card-sharpshooter')">
+          <g class="hotspot" onclick="jumpTo('card-leverage')">
             <polygon points="195,165 250,138 250,172 195,199" fill="#091326" stroke="#34d399" stroke-width="1.8"/>
             <polyline points="201,188 212,182 220,186 232,169 244,160" fill="none" stroke="#34d399" stroke-width="2.2"/>
             <polygon points="256,138 296,158 296,188 256,168" fill="#091326" stroke="#60a5fa" stroke-width="1.6"/>
@@ -410,7 +410,7 @@
           </g>
 
           <!-- 김명 (파란 몸 + 마젠타 글로우 + 핑크 귀/입 + 흰 눈) -->
-          <g class="hotspot" onclick="jumpTo('card-threads')" transform="translate(215, 195)">
+          <g class="hotspot" onclick="jumpTo('card-automation')" transform="translate(215, 195)">
             <ellipse cx="0" cy="36" rx="22" ry="8" fill="rgba(0,0,0,0.4)"/>
             <!-- 다리/발 -->
             <circle cx="-12" cy="32" r="4" fill="#2563eb"/>
@@ -431,52 +431,145 @@
           </g>
 
           <!-- 투자 금고 / 서류함 -->
-          <g class="hotspot" onclick="jumpTo('card-investing')">
+          <g class="hotspot" onclick="jumpTo('card-blog')">
             <polygon points="315,205 352,186 382,201 345,220" fill="#334880" stroke="#93c5fd" stroke-width="1.2"/>
             <polygon points="315,205 345,220 345,252 315,237" fill="#1e2b52"/>
             <polygon points="345,220 382,201 382,233 345,252" fill="#15203f"/>
             <circle cx="363" cy="224" r="4" fill="#fbbf24"/>
           </g>
         </svg>
-        <div class="room-hint">방 안의 모니터·달력·금고·김명을 눌러 해당 카드로 바로 이동해 보세요</div>
+        <div class="room-hint">방 안의 창문·달력·모니터·금고·김명을 눌러 해당 주제로 바로 이동해 보세요</div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi" onclick="jumpTo('card-sharpshooter')">
+        <div class="kpi" onclick="jumpTo('card-weather')">
+          <div class="kpi-label">서울 날씨</div>
+          <div class="kpi-value" style="color: #9ec0ff;">3°C · 낮 14°C</div>
+          <div class="kpi-sub">일교차 12°C · 밤부터 비 · 미세먼지 좋음</div>
+        </div>
+        <div class="kpi" onclick="jumpTo('card-automation')">
+          <div class="kpi-label">자동화 채널</div>
+          <div class="kpi-value" style="color: var(--magenta);">인스타 3 · 유튜브 1</div>
+          <div class="kpi-sub">데일리 웹앱 매일 1개 추가</div>
+        </div>
+        <div class="kpi" onclick="jumpTo('card-leverage')">
           <div class="kpi-label">KODEX 레버리지(122630)</div>
           <div class="kpi-value" style="color: var(--green);">기술적 반등 · 매도 없음</div>
           <div class="kpi-sub">62,105원 저항 · 80,595원까지 열림</div>
         </div>
-        <div class="kpi" onclick="jumpTo('card-mer')">
+        <div class="kpi" onclick="jumpTo('card-blog')">
           <div class="kpi-label">거시·산업 브리핑</div>
-          <div class="kpi-value" style="color: #9ec0ff;">새 글 3편 요약</div>
+          <div class="kpi-value" style="color: var(--amber);">새 글 3편 요약</div>
           <div class="kpi-sub">버핏 별세 · 앤트로픽 수급 · 머스크 연료전지</div>
-        </div>
-        <div class="kpi" onclick="jumpTo('card-investing')">
-          <div class="kpi-label">보안 · 개인 내역</div>
-          <div class="kpi-value" style="color: var(--amber);">앱에서만 확인</div>
-          <div class="kpi-sub">투자·연락·응모 내역 비공개 처리</div>
-        </div>
-        <div class="kpi" onclick="jumpTo('card-projects')">
-          <div class="kpi-label">자동 업데이트</div>
-          <div class="kpi-value" style="color: var(--magenta);">매일 09:00 KST</div>
-          <div class="kpi-sub">브리핑·콘텐츠·웹앱 일괄 반영</div>
         </div>
       </div>
     </section>
 
     <nav class="tabs" aria-label="카테고리 필터">
       <button class="tab active" data-filter="all">전체 보기</button>
-      <button class="tab" data-filter="briefing">아침 브리핑</button>
-      <button class="tab" data-filter="projects">채널 · 웹앱</button>
-      <button class="tab" data-filter="security">보안 안내</button>
+      <button class="tab" data-filter="weather">날씨와 뉴스</button>
+      <button class="tab" data-filter="automation">자동화</button>
+      <button class="tab" data-filter="leverage">레버리지 전략</button>
+      <button class="tab" data-filter="blog">블로그 요약</button>
     </nav>
 
     <main class="grid">
-      <article class="card full" id="card-sharpshooter" data-cat="briefing">
+      <article class="card full" id="card-weather" data-cat="weather">
+        <div class="card-head">
+          <h2 class="card-title">☀️ 날씨와 뉴스</h2>
+          <span class="pill pill-blue">12/02 · 서울</span>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="item-top">
+              <span>오늘 날씨 · 옷차림</span>
+              <span class="pill pill-blue">서울 강남</span>
+            </div>
+            <div class="item-desc">현재 3°C(구름 조금), 낮 최고 14°C / 최저 2°C로 일교차가 12°C입니다. 미세먼지는 좋음(PM10 26 · PM2.5 12). 밤부터 비 예보가 있으니 두꺼운 겉옷과 우산을 함께 챙기세요.</div>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>한국 경제</span>
+              <span class="pill pill-green">증시 · 수출</span>
+            </div>
+            <div class="item-desc">코스피가 5,284.58로 4거래일 연속 상승했습니다. 11월 수출은 1,216억 4,000만 달러로 역대 최대치를 기록했습니다.</div>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>세계 정치</span>
+              <span class="pill pill-amber">특이점</span>
+            </div>
+            <div class="item-desc">김정은·시진핑 베이징 정상회담이 열렸습니다.</div>
+          </div>
+        </div>
+        <div class="note">매일 아침 9시 브리핑의 날씨·경제·정치 특이점만 추려 반영합니다. 집 주소 등 상세 위치는 싣지 않습니다.</div>
+      </article>
+
+      <article class="card full" id="card-automation" data-cat="automation">
+        <div class="card-head">
+          <h2 class="card-title">🚀 자동화 · 채널과 웹앱</h2>
+          <span class="pill pill-pink">매일 09:00 가동</span>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="item-top">
+              <span>📱 인스타 @soxoxo.xo · 1분 인사이트</span>
+              <span class="pill pill-green">경제·AI 카드뉴스</span>
+            </div>
+            <div class="item-desc">매일 아침 9시 경제·AI 카드뉴스를 카드 이미지로 제작·업로드. Day 1 게시 완료, Day 2부터 09:00 자동 실행. 프로필 링크는 스토어 루트.</div>
+            <a class="ext" href="https://www.instagram.com/soxoxo.xo/" target="_blank" rel="noopener">@soxoxo.xo 열기 →</a>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>📱 인스타 @ely.sia05 · AI 화보 · 라이프스타일</span>
+              <span class="pill pill-blue">1일 1건</span>
+            </div>
+            <div class="item-desc">서울·리조트 라이프스타일 AI 인플루언서 계정. Day 1 모션 릴스(좋아요 1) → Day 2 필라테스 캐러셀 4장(팔로워 2) 순으로 게시. Day 3은 한남동 루프탑·이브닝 룩 릴스 예정. 게시물 6건 모두 <code>AI 콘텐츠</code> 라벨 적용.</div>
+            <a class="ext" href="https://www.instagram.com/ely.sia05/" target="_blank" rel="noopener">@ely.sia05 열기 →</a>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>📱 인스타 @liv_ing.26 · 음악 릴스</span>
+              <span class="pill pill-blue">월~금</span>
+            </div>
+            <div class="item-desc">신곡의 훅 구간 30초 안팎 릴스. Day 1 〈다 큰 줄 알았는데〉, Day 2 〈한 정거장만 더〉 게시. 풀버전 뮤직비디오는 유튜브 채널로.</div>
+            <a class="ext" href="https://www.instagram.com/liv_ing.26/" target="_blank" rel="noopener">@liv_ing.26 열기 →</a>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>🎵 유튜브 Liv-ing · MV와 쇼츠</span>
+              <span class="pill pill-amber">Day 2 업로드 대기</span>
+            </div>
+            <div class="item-desc">Day 1 〈다 큰 줄 알았는데〉 MV 업로드 완료(16시간 기준 조회 15 · 좋아요 1 · 평균 시청 0:36). Day 2 〈한 정거장만 더〉는 MV·쇼츠 렌더를 마쳤고, 유튜브 일일 업로드 한도와 '고급 기능' 인증 검토가 풀리는 17시 이후 재시도 예정입니다. Day 1 쇼츠 v5도 같은 한도로 대기 중.</div>
+            <a class="ext" href="https://youtu.be/3AUakrK5A6s" target="_blank" rel="noopener">Day 1 MV 보기 →</a>
+            &nbsp;&nbsp;
+            <a class="ext" href="https://www.youtube.com/@Liv-ing-w8o" target="_blank" rel="noopener">@Liv-ing-w8o 열기 →</a>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>💎 스토어 · 데일리 웹앱</span>
+              <span class="pill pill-green">매일 1개 추가</span>
+            </div>
+            <div class="item-desc">무료 체험 + Pro 리포트 잠금 해제 구조의 금융·절세 계산기. 매일 09:00 신규 웹앱 1개씩 추가 배포합니다.</div>
+            <a class="ext" href="../" target="_blank" rel="noopener">스토어 허브 →</a>
+            &nbsp;&nbsp;
+            <a class="ext" href="../badang-clinic/" target="_blank" rel="noopener">배당클리닉 →</a>
+            &nbsp;&nbsp;
+            <a class="ext" href="../isa-pension-sim/" target="_blank" rel="noopener">절세지도 →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card full" id="card-leverage" data-cat="leverage">
         <div class="card-head">
           <h2 class="card-title">📈 KODEX 레버리지(122630) 전략</h2>
-          <span class="pill pill-green">12/02 주식브리핑</span>
+          <span class="pill pill-green">12/02 전략</span>
         </div>
         <div class="quote-box">&lt;레버리지 ETF(122630)&gt;
 3영업일 동안 강하게 상승했지만 결국 최 말단에 위치한 원인점 11월 12일의 시가 62105원을 넘지 못하고 윗꼬리가 달려버렸음.
@@ -488,10 +581,10 @@
         <div class="note">직전 매매 기준(11/23): 46,450원 70% 확대 완료 · 다음 기준가 43,450원(75% 확대 예정)</div>
       </article>
 
-      <article class="card" id="card-mer" data-cat="briefing">
+      <article class="card full" id="card-blog" data-cat="blog">
         <div class="card-head">
-          <h2 class="card-title">📝 거시·산업 브리핑 최신 요약</h2>
-          <span class="pill pill-blue">데일리</span>
+          <h2 class="card-title">📝 오늘의 거시·산업 브리핑</h2>
+          <span class="pill pill-blue">새 글 3편 요약</span>
         </div>
         <div class="list">
           <div class="item">
@@ -500,7 +593,6 @@
               <span class="pill pill-blue">12/02</span>
             </div>
             <div class="item-desc">버크셔 해서웨이가 2026년 12월 1일 워렌 버핏 명예회장의 별세(향년 96세)를 공식 발표. 올해 6월 낙상 골절 이후 신체 활동이 둔해졌으나 지난주까지도 그레그 에이블 CEO와 아이스크림을 먹으며 사업 이야기를 나눌 정도로 오랜 투병은 아니었고, 생전 '선생님'으로 기억되길 바랐던 점과 함께 애도를 전함.</div>
-            <a class="ext" href="https://blog.naver.com/ranto28/224500740013" target="_blank" rel="noopener">원문 보기 →</a>
           </div>
 
           <div class="item">
@@ -517,7 +609,6 @@
                 • 12/15 IPO 물량의 27%(3.03억 주, 333억 달러 상당) 락업 해제, 2027년 1/5(3.03억 주)·1/19(3.53억 주) 추가 해제 예정
               </div>
             </details>
-            <a class="ext" href="https://blog.naver.com/ranto28/224500694625" target="_blank" rel="noopener">원문 보기 →</a>
           </div>
 
           <div class="item">
@@ -534,90 +625,14 @@
                 • 수조 원대 GPU를 전력 미확보로 놀리는 비용이 연료전지 설치비보다 훨씬 크다는 경제적 판단
               </div>
             </details>
-            <a class="ext" href="https://blog.naver.com/ranto28/224499688303" target="_blank" rel="noopener">원문 보기 →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card full" id="card-projects" data-cat="projects">
-        <div class="card-head">
-          <h2 class="card-title">🚀 09:00 자동화 채널 · 웹앱 상품</h2>
-          <span class="pill pill-blue">매일 09:00 KST 통일</span>
-        </div>
-        <div class="list">
-          <div class="item">
-            <div class="item-top">
-              <span>💎 배당클리닉 (1호 웹앱 상품) · 데일리 웹앱 제작</span>
-              <span class="pill pill-green">매일 09:00</span>
-            </div>
-            <div class="item-desc">무료 배당·금융소득 종합과세 진단 + Pro 리포트 잠금 해제 웹앱 라이브 배포 완료 (Dodo KYC 승인 대기 중). 매일 09:00 신규 웹앱 1개씩 추가 배포.</div>
-            <a class="ext" href="../badang-clinic/" target="_blank" rel="noopener">배당클리닉 열기 →</a>
-            &nbsp;&nbsp;
-            <a class="ext" href="../" target="_blank" rel="noopener">스토어 허브 →</a>
-          </div>
-          <div class="item">
-            <div class="item-top">
-              <span>📱 1분 인사이트 · 경제·AI 인스타</span>
-              <span class="pill pill-green">매일 09:00</span>
-            </div>
-            <div class="item-desc">매일 아침 1분 카드뉴스 자동 제작·업로드 (Day 1 게시 완료, Day 2부터 09:00 실행).</div>
-            <a class="ext" href="https://www.instagram.com/soxoxo.xo/" target="_blank" rel="noopener">@soxoxo.xo 열기 →</a>
-          </div>
-          <div class="item">
-            <div class="item-top">
-              <span>🎵 Liv-ing 유튜브 · 인스타 릴스</span>
-              <span class="pill pill-blue">월~금 09:00</span>
-            </div>
-            <div class="item-desc">18~43세 중 세부 타겟을 겨냥한 신곡·0.5초 선행 가사 MV·쇼츠/릴스 제작 및 반응 분석.</div>
-            <a class="ext" href="https://www.youtube.com/@Liv-ing-w8o" target="_blank" rel="noopener">유튜브 @Liv-ing-w8o →</a>
-            &nbsp;&nbsp;
-            <a class="ext" href="https://www.instagram.com/liv_ing.26/" target="_blank" rel="noopener">인스타 @liv_ing.26 →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" id="card-investing" data-cat="security">
-        <div class="card-head">
-          <h2 class="card-title">🔒 개인 일정 · 자산 · 연락처</h2>
-          <span class="pill pill-amber">비공개 보호</span>
-        </div>
-        <div class="list">
-          <div class="item">
-            <div class="item-top">
-              <span>개인정보 웹 미노출 원칙</span>
-              <span class="pill pill-green">적용 완료</span>
-            </div>
-            <div class="item-desc">보유 자산·조합 내역, 세무 일정, 지인 성함, 개인 응모 내역 등 민감한 정보는 공개 웹 대시보드에 싣지 않고 피클 앱 대화에서만 관리해요.</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" id="card-threads" data-cat="security">
-        <div class="card-head">
-          <h2 class="card-title">🛡️ 대시보드 보안 설정</h2>
-          <span class="pill pill-green">점검 완료</span>
-        </div>
-        <div class="list">
-          <div class="item">
-            <div class="item-top">
-              <span>검색엔진 색인 차단</span>
-              <span class="pill pill-green">적용됨</span>
-            </div>
-            <div class="item-desc">noindex 메타 태그로 검색엔진 색인을 막아 두었어요.</div>
-          </div>
-          <div class="item">
-            <div class="item-top">
-              <span>웹 대시보드 자동화 세팅</span>
-              <span class="pill pill-green">자동 반영 중</span>
-            </div>
-            <div class="item-desc">GitHub Pages 자동 배포 · 매일 반영 중. 매일 아침 9시 공개 브리핑 요약과 채널·웹앱 현황만 자동 업데이트 중.</div>
           </div>
         </div>
       </article>
     </main>
 
     <footer>
-      김명(Pickle AI) · 매일 아침 9시 정기 업데이트와 함께 최신화됩니다
+      김명(Pickle AI) · 매일 아침 9시 정기 업데이트와 함께 최신화됩니다<br />
+      <span style="opacity:.75">검색엔진 색인 차단(noindex) · 실명·연락처·보유 자산·상세 주소 등 개인정보 미노출</span>
     </footer>
   </div>
 
