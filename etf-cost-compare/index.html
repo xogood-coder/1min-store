@@ -133,8 +133,8 @@ select.sel:focus{border-color:var(--brand)}
 .badge.ok{background:rgba(165,243,207,.14);color:#b8fdda;border:1px solid rgba(165,243,207,.28)}
 .badge.warn{background:rgba(255,168,77,.14);color:#ffd7a8;border:1px solid rgba(255,168,77,.3)}
 
-.cmp{margin-top:4px;width:100%;border-collapse:collapse;font-size:12.8px}
-.cmp th,.cmp td{padding:9px 7px;text-align:right;border-bottom:1px solid var(--line-2)}
+.cmp{margin-top:4px;width:100%;border-collapse:collapse;font-size:12.4px;table-layout:auto}
+.cmp th,.cmp td{padding:9px 5px;text-align:right;border-bottom:1px solid var(--line-2);white-space:nowrap}
 .cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--muted);font-weight:600}
 .cmp thead th{font-size:11px;color:var(--muted-2);font-weight:700;border-bottom:1px solid var(--line)}
 .cmp td{font-variant-numeric:tabular-nums;font-weight:700}
@@ -177,7 +177,7 @@ details.trace[open] summary:after{transform:rotate(180deg)}
 .pro-title .lock-tag{font-size:10.5px;font-weight:800;color:#7a4b00;background:#fff3d9;border:1px solid #ffe1a8;padding:3px 8px;border-radius:999px}
 .pro-sub{color:var(--muted);font-size:13px;margin-top:6px}
 .pro-body{padding:18px 22px 22px;position:relative}
-.locked .blur{filter:blur(6.5px);user-select:none;pointer-events:none;opacity:.85}
+.locked .blur{filter:blur(6.5px);user-select:none;pointer-events:none;opacity:.85;max-height:520px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
 .lock-overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.93) 45%);border-radius:0 0 var(--radius) var(--radius);z-index:2}
 .lock-box{text-align:center;padding:20px;max-width:430px}
 .lock-box .btn{margin-top:14px}
@@ -441,9 +441,10 @@ footer{margin-top:44px;border-top:1px solid var(--line);background:#fff}
           <span class="hint">비용 차감 후</span>
         </div>
         <table class="cmp">
-          <thead><tr><th>기간</th><th id="thA">ETF A</th><th id="thB">ETF B</th><th>격차</th></tr></thead>
+          <thead><tr><th>기간</th><th id="thA">A</th><th id="thB">B</th><th>격차</th></tr></thead>
           <tbody id="cmpBody"></tbody>
         </table>
+        <div class="hint" style="margin-top:6px;font-size:11px" id="cmpUnit">단위: 만원 · A/B 명은 아래 막대 참조</div>
         <div class="bars">
           <div class="bar-row">
             <div class="bar-top"><span id="barALabel">ETF A</span><span id="barAVal">—</span></div>
@@ -1132,8 +1133,9 @@ function render() {
   }
 
   /* 비교표 */
-  $id('thA').textContent = st.a.name;
-  $id('thB').textContent = st.b.name;
+  $id('thA').textContent = 'ETF A';
+  $id('thB').textContent = 'ETF B';
+  $id('cmpUnit').textContent = '단위: 만원 · A = ' + st.a.name + ' / B = ' + st.b.name;
   $id('barALabel').textContent = st.a.name;
   $id('barBLabel').textContent = st.b.name;
 
@@ -1155,9 +1157,9 @@ function render() {
     var va = st.principal * Math.pow(1 + (st.grossPct - ra.total) / 100, yr);
     var vb = st.principal * Math.pow(1 + (st.grossPct - rb.total) / 100, yr);
     var d = va - vb;
-    html += '<tr><td>' + yr + '년</td><td' + (d > 0 ? ' class="win"' : '') + '>' + wonShort(va) +
-      '</td><td' + (d < 0 ? ' class="win"' : '') + '>' + wonShort(vb) +
-      '</td><td>' + (d >= 0 ? '' : '-') + wonShort(Math.abs(d)) + '</td></tr>';
+    html += '<tr><td>' + yr + '년</td><td' + (d > 0 ? ' class="win"' : '') + '>' + man(va) +
+      '</td><td' + (d < 0 ? ' class="win"' : '') + '>' + man(vb) +
+      '</td><td>' + (d >= 0 ? '' : '-') + man(Math.abs(d)) + '</td></tr>';
   }
   $id('cmpBody').innerHTML = html;
 
