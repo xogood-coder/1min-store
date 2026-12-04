@@ -269,7 +269,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);background:#fff}
   <div class="eyebrow">피부양자 판정 × 지역가입자 보험료 × 종합소득세</div>
   <h1>부모님 건보료,<br><span class="hl">언제 끊기는지</span> 아세요?</h1>
   <p class="lede">
-    연금 200만 원, 이자 1,000만 원, 재산세 과세표준 5.4억 원.
+    월 연금 200만 원, 이자 1,000만 원, 재산세 과세표준 5.4억 원.
     숫자 하나만 넘어도 피부양자에서 떨어져 <b>지역가입자 보험료</b>가 시작됩니다.
     소득·재산을 넣으면 <b>유지·탈락을 바로 판정</b>하고, 탈락 시 월 보험료까지 계산합니다.
   </p>
@@ -1270,13 +1270,15 @@ function render() {
   /* 보험료 */
   var pm = a.premium;
   $id('premiumParts').innerHTML =
-    '<div class="part"><span>소득분 (월 소득월액 ' + wonShort(pm.incomeMonth) + ' × 7.19%)</span><b>' + won(pm.incomePremium) + '원</b></div>' +
-    '<div class="part"><span>재산분 (' + pm.points + '점 × 211.5원)</span><b>' + won(pm.propPremium) + '원</b></div>' +
+    '<div class="part"><span>소득분 (월 소득월액 ' + wonShort(pm.incomeMonth) + ' × 7.19%)</span><b>' + won(Math.floor(pm.incomePremium)) + '원</b></div>' +
+    '<div class="part"><span>재산분 (' + pm.points + '점 × 211.5원)</span><b>' + won(Math.floor(pm.propPremium)) + '원</b></div>' +
     '<div class="part"><span>장기요양보험료 (건강보험료 × 13.14%)</span><b>' + won(pm.care) + '원</b></div>';
   $id('premiumTotal').innerHTML =
     '<div class="part total"><span>월 합계</span><b>' + won(pm.total) + '원</b></div>' +
     '<div class="part"><span>연간 부담</span><b>' + wonShort(pm.annualTotal) + '</b></div>';
-  var note = '건강보험료 ' + won(pm.health) + '원 + 장기요양보험료 ' + won(pm.care) + '원입니다. ';
+  var note = '';
+  if (a.status !== 'lost') note += '지금 조건은 자격을 유지해 실제 부담이 0원입니다. 탈락했을 때를 가정한 금액입니다. ';
+  note += '건강보험료 ' + won(pm.health) + '원 + 장기요양보험료 ' + won(pm.care) + '원입니다. ';
   if (pm.cappedMin) note += '하한(20,160원)이 적용됐습니다. ';
   if (pm.cappedMax) note += '상한(4,591,740원)이 적용됐습니다. ';
   note += '세대 단위 합산·주택금융부채 공제·경감은 반영하지 않은 추정치입니다.';
