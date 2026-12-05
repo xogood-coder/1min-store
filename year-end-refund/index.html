@@ -1634,8 +1634,8 @@ function renderPro(st, a) {
   /* 3. 월세 vs 현금영수증 */
   var rv = E.rentVsCash(Object.assign({}, st, { marginalBase: a.taxable }));
   var h3 = '';
-  h3 += '<tr' + (rv.better === 'rent' ? ' class="hi"' : '') + '><td>월세 세액공제</td><td>' + won(rv.rentSaving) + '</td><td>' + won(rv.rentSavingLocal) + '</td><td>' + (rv.rentBase > 0 && rv.eligible ? '월세 ' + sWon(rv.rentBase) + ' × ' + (rv.rentRate * 100).toFixed(0) + '%' : (rv.eligible ? '월세 미입력' : '총급여 8천만원 초과·요건 미충족')) + '</td></tr>';
-  h3 += '<tr' + (rv.better === 'cash' ? ' class="hi"' : '') + '><td>현금영수증 소득공제</td><td>' + won(rv.cashSaving) + '</td><td>' + won(rv.cashSavingLocal) + '</td><td>추가 소득공제 ' + E.fmtShort(rv.addedDeduction) + ' × 한계세율 ' + (rv.marginal * 100).toFixed(0) + '%</td></tr>';
+  h3 += '<tr' + (rv.rentBase > 0 && rv.better === 'rent' ? ' class="hi"' : '') + '><td>월세 세액공제</td><td>' + won(rv.rentSaving) + '</td><td>' + won(rv.rentSavingLocal) + '</td><td>' + (rv.rentBase > 0 && rv.eligible ? '월세 ' + sWon(rv.rentBase) + ' × ' + (rv.rentRate * 100).toFixed(0) + '%' : (rv.eligible ? '월세 미입력' : '총급여 8천만원 초과·요건 미충족')) + '</td></tr>';
+  h3 += '<tr' + (rv.rentBase > 0 && rv.better === 'cash' ? ' class="hi"' : '') + '><td>현금영수증 소득공제</td><td>' + won(rv.cashSaving) + '</td><td>' + won(rv.cashSavingLocal) + '</td><td>추가 소득공제 ' + E.fmtShort(rv.addedDeduction) + ' × 한계세율 ' + (rv.marginal * 100).toFixed(0) + '%</td></tr>';
   $id('pRent').querySelector('tbody').innerHTML = h3;
   if (pos_or_zero(st.rentMonthly) <= 0) {
     $id('pb3').textContent = '월세 미입력';
