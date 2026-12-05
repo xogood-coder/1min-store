@@ -1487,15 +1487,26 @@ function renderPlan(st, a) {
       '</div>';
   } else {
     html += '<div class="pb-title">카드 문턱은 이미 넘었습니다. 12월 지출은 <b>공제율이 높은 수단</b>이 유리합니다.</div>';
-    html += '<div class="pb-split">' +
-      '<div class="pb-cell"><span>12월 예상 지출</span><b>' + short(p.dec) + '</b><i>전액 체크·현금 권장</i></div>' +
-      '<div class="pb-cell"><span>전통시장·대중교통</span><b>40%</b><i>해당된다면 가장 유리</i></div>' +
-      '</div>';
+    if (p.baseUsedOut) {
+      html += '<div class="pb-split">' +
+        '<div class="pb-cell"><span>12월 예상 지출</span><b>' + short(p.dec) + '</b><i>기본한도 소진</i></div>' +
+        '<div class="pb-cell"><span>남은 추가한도</span><b>' + sWon(p.extraLeft) + '</b><i>전통시장·대중교통만</i></div>' +
+        '</div>';
+    } else {
+      html += '<div class="pb-split">' +
+        '<div class="pb-cell"><span>12월 예상 지출</span><b>' + short(p.dec) + '</b><i>전액 체크·현금 권장</i></div>' +
+        '<div class="pb-cell"><span>전통시장·대중교통</span><b>40%</b><i>해당된다면 가장 유리</i></div>' +
+        '</div>';
+    }
   }
 
   var inc = p.incRec;
   var saving = inc * rate * 1.1;
-  html += '<p class="pb-note">추천 배분으로 바꾸면 추가 소득공제 <b>' + won(inc) + '</b>, 세금은 약 <b>' + won(saving) + '</b> 줄어듭니다(한계세율 ' + (rate * 100).toFixed(0) + '% + 지방세). 전부 신용카드로 쓰면 추가 공제는 ' + won(p.incCc) + '입니다.</p>';
+  if (inc > 0) {
+    html += '<p class="pb-note">추천 배분으로 바꾸면 추가 소득공제 <b>' + won(inc) + '</b>, 세금은 약 <b>' + won(saving) + '</b> 줄어듭니다(한계세율 ' + (rate * 100).toFixed(0) + '% + 지방세). 전부 신용카드로 쓰면 추가 공제는 ' + won(p.incCc) + '입니다.</p>';
+  } else {
+    html += '<p class="pb-note">지금 조건에서는 12월 지출을 바꿔도 카드 소득공제가 늘지 않습니다. 기본한도를 이미 채웠거나, 추가한도가 남아도 전통시장·대중교통 지출이 아니면 공제가 붙지 않습니다.</p>';
+  }
 
   if (p.baseUsedOut && p.extraLeft <= 0) {
     html += '<div class="pb-saving">카드 기본한도와 추가한도를 모두 채웠습니다. 12월 추가 지출로 늘어나는 공제는 0원입니다. 대신 <b>연금저축·IRP</b>에 넣으면 납입액의 12~15%가 바로 세액공제됩니다.</div>';
