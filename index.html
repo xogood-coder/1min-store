@@ -3,284 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>1분 인사이트 스토어 | 실전 금융·절세 웹앱</title>
-  <meta name="description" content="개인투자자와 직장인을 위한 실전 금융·절세 계산기 및 리포트 스토어. 무료로 바로 계산해 보고 필요한 분석만 골라 보세요." />
-  <meta property="og:title" content="1분 인사이트 스토어 | 실전 금융·절세 웹앱" />
-  <meta property="og:description" content="복잡한 세금·건보료·절세 시뮬레이션을 30초 만에 확인하는 실전 웹앱 모음" />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0b1220" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>운영 종료</title>
   <style>
-    :root {
-      --bg: #0b1020;
-      --card: rgba(20, 29, 54, 0.88);
-      --border: rgba(132, 169, 255, 0.18);
-      --text: #eef2ff;
-      --muted: #9aa7c7;
-      --gold: #f5c542;
-      --mint: #34d399;
-      --blue: #60a5fa;
-    }
+    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: radial-gradient(circle at top right, #1b2550 0%, var(--bg) 55%, #070b16 100%);
-      color: var(--text);
       min-height: 100vh;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: calc(28px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom));
-    }
-    .brand-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.35);
-      color: var(--gold);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .hero {
-      margin-bottom: 26px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 5vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-    }
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .grid {
-      display: grid;
-      gap: 14px;
-    }
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .product-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(96, 165, 250, 0.45);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--mint);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-    }
-    .date-tag {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .title {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .desc {
-      margin: 0;
-      color: #c5d1ec;
-      font-size: 0.9rem;
-    }
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 4px;
-      flex-wrap: wrap;
-    }
-    .price-info {
-      font-size: 0.84rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .cta-btn {
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #34d399, #10b981);
-      color: #052e21;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 11px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .cta-btn:hover {
-      filter: brightness(1.06);
-    }
-    .social-box {
-      margin-top: 26px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .social-box p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .ig-link {
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-    }
-    .ig-link:hover { text-decoration: underline; }
-    footer {
-      margin-top: 28px;
+      padding: 24px;
+      background: #0b1020;
+      color: #e5e9f2;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
       text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
     }
+    main { max-width: 420px; }
+    h1 { margin: 0 0 10px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    p { margin: 0; font-size: 0.95rem; color: #98a3bb; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="brand-bar">
-      <span class="brand-pill">✨ 1분 인사이트 · 디지털 스토어</span>
-      <a class="ig-link" href="https://www.instagram.com/sintell05/" target="_blank" rel="noopener">@sintell05 →</a>
-    </div>
-
-    <section class="hero">
-      <h1>복잡한 돈·세금 계산,<br />30초 만에 끝내는 실전 웹앱</h1>
-      <p>무료로 먼저 직접 계산해 보고, 나에게 맞는 심화 리포트가 필요할 때만 잠금을 해제하세요. 매일 새로운 도구가 추가됩니다.</p>
-    </section>
-
-    <main class="grid" id="product-list">
-      <!-- PRODUCT_LIST_START -->
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-06 출시</span>
-        </div>
-        <h2 class="title">🧾 연말정산랩 — 13월의 월급 환급액 · 12월 절세 시뮬레이터</h2>
-        <p class="desc">2026년 귀속 연말정산 예상 환급액을 현행 세법으로 30초 만에 계산합니다. 총급여·기납부세액·카드·월세·연금저축·의료비를 넣으면 결정세액과 환급액이 바로 나오고, 남은 공제 한도와 12월 31일 전에 바꿀 수 있는 결제수단 배분까지 함께 보여 줍니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 계산 무료 · Pro 리포트 9,900원</span>
-          <a class="cta-btn" href="year-end-refund/">바로 써보기 →</a>
-        </div>
-      </article>
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-05 출시</span>
-        </div>
-        <h2 class="title">🩺 건보료랩 — 피부양자 자격 · 지역가입자 보험료 계산기</h2>
-        <p class="desc">부모님·배우자가 건강보험 피부양자로 남을 수 있는지 소득·재산 기준으로 즉시 판정합니다. 합산소득 2,000만원, 금융소득 1,000만원, 재산세 과세표준 5.4억·9억 경계를 한 번에 확인하고, 탈락하면 지역가입자로 낼 월 보험료와 연간 부담액까지 30초 만에 계산합니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 판정 무료 · Pro 리포트 9,900원</span>
-          <a class="cta-btn" href="dependent-checker/">바로 써보기 →</a>
-        </div>
-      </article>
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-04 출시</span>
-        </div>
-        <h2 class="title">💸 ETF 비용랩 — 실부담비용 · 환헤지 · 계좌별 세후수익 비교기</h2>
-        <p class="desc">총보수만 보면 절반만 보는 겁니다. 기타비용·매매중개수수료·환헤지 스왑비용까지 더한 실부담비용으로 1~30년 복리 차이를 계산하고, 같은 S&amp;P500 ETF를 일반계좌·ISA·연금저축·미국 직투 중 어디에 담을 때 세후 자산이 가장 큰지 한 번에 비교합니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 비교 무료 · Pro 리포트 9,900원</span>
-          <a class="cta-btn" href="etf-cost-compare/">바로 써보기 →</a>
-        </div>
-      </article>
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-03 출시</span>
-        </div>
-        <h2 class="title">🧾 양도세랩 — 해외주식 양도세·손익통산 계산기</h2>
-        <p class="desc">해외주식 양도차익과 손실을 통산해 250만원 기본공제와 22% 세율로 낼 세금을 30초 만에 계산합니다. 12월에 손실 종목을 얼마나 팔면 세금이 얼마나 줄어드는지, 세금을 0원으로 만드는 손실액은 얼마인지까지 보여줍니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 계산 무료 · Pro 리포트 12,900원</span>
-          <a class="cta-btn" href="overseas-tax-calc/">바로 써보기 →</a>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-02 출시</span>
-        </div>
-        <h2 class="title">🧭 절세지도 — 연금저축·IRP·ISA 배분 계산기</h2>
-        <p class="desc">같은 돈을 연금저축·IRP·ISA·일반계좌 중 어디에 넣어야 10년 뒤 가장 많이 남을까? 세액공제 환급액과 계좌별 세후 자산을 나란히 비교하고, 3가지 배분 전략·은퇴 후 1,500만원 인출 설계까지 30초 만에 확인합니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 계산 무료 · Pro 리포트 14,900원</span>
-          <a class="cta-btn" href="isa-pension-sim/">바로 써보기 →</a>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="card-top">
-          <span class="badge">무료 체험 + Pro 리포트</span>
-          <span class="date-tag">2026-12-01 출시</span>
-        </div>
-        <h2 class="title">💎 배당클리닉 — 배당소득 세금·건보료 계산기</h2>
-        <p class="desc">2026년 고배당기업 분리과세 vs 종합과세를 한 번에 비교하고, 피부양자 탈락 여부와 지역가입자 건보료 추가 부담까지 30초 만에 진단합니다.</p>
-        <div class="meta-row">
-          <span class="price-info">기본 계산 무료 · Pro 리포트 14,900원</span>
-          <a class="cta-btn" href="badang-clinic/">바로 써보기 →</a>
-        </div>
-      </article>
-      <!-- PRODUCT_LIST_END -->
-    </main>
-
-    <div class="social-box">
-      <p>매일 아침 9시 경제·AI 카드뉴스와 신규 도구가 업데이트됩니다.</p>
-      <a class="ig-link" href="https://www.instagram.com/sintell05/" target="_blank" rel="noopener">인스타그램 @sintell05 보기 →</a>
-    </div>
-
-    <footer>
-      1분 인사이트 디지털 스토어 · 본 도구는 정보 제공 목적이며 최종 세무·투자 판단은 전문가와 상의하시기 바랍니다.
-    </footer>
-  </div>
+  <main>
+    <h1>운영을 종료했습니다</h1>
+    <p>이 페이지의 서비스는 더 이상 제공되지 않습니다.</p>
+  </main>
 </body>
 </html>
