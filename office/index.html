@@ -348,7 +348,7 @@
       </div>
       <div class="meta-pill">
         <span class="badge-dot"></span>
-        <span>최신 반영: 2026-12-26 06:00 KST · 블로그·레버리지 06:00 · 브리핑 08:00 갱신</span>
+        <span>최신 반영: 2026-12-26 08:00 KST · 블로그·레버리지 06:00 · 브리핑 08:00 갱신</span>
       </div>
     </header>
 
@@ -449,8 +449,8 @@
       <div class="kpi-grid">
         <div class="kpi" onclick="jumpTo('card-weather')">
           <div class="kpi-label">서울 날씨</div>
-          <div class="kpi-value" style="color: #9ec0ff;">0°C · 대체로 흐림</div>
-          <div class="kpi-sub">체감 -2°C · 최고 3°C · 최저 -11°C · 강수 0% · PM10 75(보통)·PM2.5 55(나쁨)</div>
+          <div class="kpi-value" style="color: #9ec0ff;">-13°C · 맑음</div>
+          <div class="kpi-sub">체감 -20°C · 최고 -6°C · 최저 -13°C · 강수 0% · PM10 18(좋음)·PM2.5 9(좋음)</div>
         </div>
         <div class="kpi" onclick="jumpTo('card-automation')">
           <div class="kpi-label">자동화 채널</div>
@@ -482,7 +482,7 @@
       <article class="card full" id="card-weather" data-cat="weather">
         <div class="card-head">
           <h2 class="card-title">☀️ 날씨와 뉴스</h2>
-          <span class="pill pill-blue">12/25 · 서울</span>
+          <span class="pill pill-blue">12/26 · 서울</span>
         </div>
         <div class="list">
           <div class="item">
@@ -490,47 +490,55 @@
               <span>오늘 날씨 · 옷차림</span>
               <span class="pill pill-blue">서울 강남</span>
             </div>
-            <div class="item-desc">현재 0°C(체감 -2°C)로 대체로 흐리며 최고 3°C / 최저 -11°C(일교차 14°C), 강수확률 0%입니다. 미세먼지는 강남구 07:00 측정소 기준 PM10 75µg/m³(보통), PM2.5 55µg/m³(나쁨)입니다. 오후부터 강풍(최대 27km/h)이 불고 밤사이 -10~-11°C까지 급강하하며, 내일 토요일(12-26)은 -13°C / -7°C의 최강 한파가 찾아옵니다. 패딩·목도리·장갑으로 단단히 무장하고, 초미세먼지 나쁨에 대비해 KF94 마스크를 챙기시기 바랍니다.</div>
+            <div class="item-desc">현재 -13°C(체감 -20°C)로 맑으며 최고 -6°C / 최저 -13°C(일교차 7°C), 강수확률 0%입니다. 미세먼지는 강남구 07:00 측정소 기준 PM10 18µg/m³(좋음), PM2.5 9µg/m³(좋음)입니다. 오후에는 서북서풍이 최대 19km/h로 불겠습니다. 내일 일요일(12-27)은 -11°C / -2°C로 오늘보다 덜 춥지만 밤에 눈 예보(43%)가 있습니다. 최강 한파이니 패딩·목도리·장갑으로 단단히 무장하시기 바랍니다.</div>
           </div>
 
           <div class="item">
             <div class="item-top">
               <span>세계 경제</span>
-              <span class="pill pill-green">뉴욕증시 3대 지수 상승 · 반도체지수 -0.90% · 비트코인 +4.8%</span>
+              <span class="pill pill-green">달러인덱스 연 +7.9% · 원/달러 1,335.4원 · 원화 +7.8%</span>
             </div>
-            <div class="item-desc">뉴욕증시 3대 지수가 올랐습니다(다우 +0.86% · S&amp;P500 +0.71% · 나스닥 +0.63%). 미·중 부산 합의 6개월 연장 합의가 배경입니다. 다만 트럼프 대통령의 대중 반도체 수출통제법 서명 예고로 필라델피아 반도체지수는 -0.90%를 기록했습니다. WTI $80.93(-0.44%) · 금 $3,646.7(+0.78%) · 비트코인 $49,190(+4.8%)입니다.</div>
+            <div class="item-desc">달러 강세 속에서도 원화가 독자 강세를 보이고 있습니다. 달러인덱스는 연간 +7.9% 올랐고 유로는 -8.8% 빠졌는데, 원·달러 환율은 1,335.4원으로 원화는 연간 +7.8% 절상됐습니다.</div>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>세계 경제 · 반도체</span>
+              <span class="pill pill-amber">대중 칩 수출통제법 서명 전환 · SOX -0.90% · 희토류 보복 경계</span>
+            </div>
+            <div class="item-desc">트럼프 대통령이 대중 반도체 수출통제법 서명으로 방향을 틀면서 희토류 보복 경계감이 커졌습니다. 미·중 관세 휴전은 2027-07-10까지 연장됐지만 기술 통제는 별도 트랙으로 다뤄져 필라델피아 반도체지수(SOX)는 -0.90%를 기록했습니다.</div>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>일본 경제</span>
+              <span class="pill pill-amber">151.7조 엔 사상 최대 예산안 · 도쿄 근원 CPI 3.1%</span>
+            </div>
+            <div class="item-desc">일본이 151.7조 엔 규모의 사상 최대 예산안을 편성했고, 도쿄 근원 소비자물가지수(CPI)는 3.1%를 기록했습니다. 엔캐리 청산 경계가 다시 점화되는 흐름입니다.</div>
+          </div>
+
+          <div class="item">
+            <div class="item-top">
+              <span>미국 금리</span>
+              <span class="pill pill-amber">연준 1월 인상 확률 85% · 미 10년물 5.03%</span>
+            </div>
+            <div class="item-desc">연준의 1월 금리 인상 확률이 85%로 높아졌고, 미국 10년물 국채금리는 5.03%에서 고착된 모습입니다.</div>
           </div>
 
           <div class="item">
             <div class="item-top">
               <span>한국 경제</span>
-              <span class="pill pill-green">코스피 5,246.43(+0.44%) 이틀 연속 상승 · 원/달러 1,335.4원 · 오늘 성탄절 휴장</span>
+              <span class="pill pill-green">다음 주 마지막 3거래일 · 28일 배당 매수 · 29일 배당락 · 30일 폐장</span>
             </div>
-            <div class="item-desc">24일 코스피가 기관 1조 5,400억 원 매수에 힘입어 5,246.43(+0.44%)으로 이틀 연속 상승했습니다. 원·달러 환율은 1,335.4원(-3.5원)으로 내렸습니다. 오늘 성탄절은 국내 증시가 휴장합니다.</div>
-          </div>
-
-          <div class="item">
-            <div class="item-top">
-              <span>세계 정치</span>
-              <span class="pill pill-amber">러·우 48시간 성탄절 휴전 발효 · 미·일 분담금 57% 증액 · 호르무즈 긴장</span>
-            </div>
-            <div class="item-desc">러시아와 우크라이나의 48시간 성탄절 휴전이 오전 6시 발효됐습니다(직전까지 난타전). 미·일은 주일미군 분담금을 57% 증액(13.7조 원)하는 데 사실상 합의했습니다. 이란 혁명수비대는 호르무즈 해협에서 미군 무인정을 파괴했다고 주장했습니다.</div>
+            <div class="item-desc">국내 증시는 다음 주 마지막 3거래일을 남겨 두었습니다. 28일은 배당 매수 수요와 대주주 양도세 이슈가 충돌하고, 29일은 배당락, 30일은 폐장입니다.</div>
           </div>
 
           <div class="item">
             <div class="item-top">
               <span>한국 정치</span>
-              <span class="pill pill-pink">배현진 의원 징계 무효 판결 · 전남대 탄핵소추 규탄 가결 · 기피 신청 보류</span>
+              <span class="pill pill-pink">대법원장 탄핵 대치 · 일몰법 8건 연내 처리 불투명</span>
             </div>
-            <div class="item-desc">서울남부지법이 배현진 의원의 '당원권 정지 1년' 징계를 무효로 판결했습니다. 전남대 학생총회는 91% 찬성으로 대법원장 탄핵소추 규탄을 가결했고, 조희대 측의 헌법재판관 기피 신청은 보류됐습니다.</div>
-          </div>
-
-          <div class="item">
-            <div class="item-top">
-              <span>한국 연예</span>
-              <span class="pill pill-pink">아이유 SNS 댓글창 폐쇄 · 에일리·최시훈 이혼 · 가비 결혼+임신</span>
-            </div>
-            <div class="item-desc">아이유가 '선결제 요구' 댓글 도배에 SNS 댓글창을 폐쇄했습니다. 에일리·최시훈 부부는 결혼 1년 8개월 만에 이혼했고, 배우 고경표는 음주운전으로 약식기소됐습니다. 댄서 가비는 결혼과 임신을 동시에 발표했습니다.</div>
+            <div class="item-desc">여야의 대법원장 탄핵 대치로 일몰을 앞둔 법안 8건의 연내 처리가 불투명해졌습니다.</div>
           </div>
         </div>
         <div class="note">매일 아침 8시 브리핑의 날씨·경제·정치·연예 특이점만 추려 반영합니다. 집 주소 등 상세 위치는 싣지 않습니다.<br /><span style="opacity:.8">날씨 출처: <a class="ext" style="margin:0" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · 미세먼지 <a class="ext" style="margin:0" href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></span></div>
@@ -553,9 +561,9 @@
           <div class="item">
             <div class="item-top">
               <span>📱 트롯 남매 콘텐츠 채널</span>
-              <span class="pill pill-green">인스타 2 · 유튜브 1</span>
+              <span class="pill pill-green">인스타 2 · 유튜브 1 · 8곡 발매 완료</span>
             </div>
-            <div class="item-desc">2026-12-20부터 신곡을 주 7일 매일 편성합니다. 유튜브(창안과 서린 | 트롯 남매)와 인스타그램에 매일 18:00 신곡 풀버전·쇼츠와 노래 릴스를 올리고, 인스타그램 일상·화보 계정은 매일 17:20 올립니다. 어제(12-24)는 일곱 번째 곡 〈눈사람처럼 웃어요〉를 3곳에 공개 업로드해 첫 60분 114회·3시간 266회로 48시간 1위를 기록했습니다. 댓글은 매일 12:30·21:00에 확인해 답글을 달아 둡니다.</div>
+            <div class="item-desc">2026-12-20부터 신곡을 주 7일 매일 편성합니다. 유튜브(창안과 서린 | 트롯 남매)와 인스타그램에 매일 18:00 신곡 풀버전·쇼츠와 노래 릴스를 올리고, 인스타그램 일상·화보 계정은 매일 17:20 올립니다. 어제(12-25)는 여덟 번째 곡이자 서린의 첫 솔로 〈선물 같은 오늘〉을 공개해 쇼츠 +3시간 252회·평균 조회율 54.9%를 기록했고, 전일 〈눈사람처럼 웃어요〉는 557회입니다. 채널 48시간 986회·구독 30명을 기록 중이며, 댓글은 매일 12:30·21:00에 확인해 답글을 달아 둡니다.</div>
           </div>
 
           <div class="item">
@@ -563,7 +571,7 @@
               <span>📈 KODEX 레버리지 모의 자동매매</span>
               <span class="pill pill-green">평일 장중 자동 실행 · 주말 휴장</span>
             </div>
-            <div class="item-desc">평일 09:05~15:05 매시간 모의매매 실행을 점검하고, 트래커 대시보드 피드를 09:40·11:40·13:40·15:30에 갱신합니다. 주말과 공휴일은 휴장이라 실행하지 않습니다. 비중 계획은 아래 레버리지 전략 카드(06:00 갱신분)를 그대로 따릅니다.</div>
+            <div class="item-desc">평일 09:05~15:05 매시간 모의매매 실행을 점검하고, 트래커 대시보드 피드를 09:40·11:40·13:40·15:30에 갱신합니다. 주말과 공휴일은 휴장이라 실행하지 않아, 성탄절(12-25)과 오늘·내일 주말은 쉬고 다음 실행은 12-28(월)입니다. 비중 계획은 아래 레버리지 전략 카드(06:00 갱신분)를 그대로 따릅니다.</div>
           </div>
 
           <div class="item">
@@ -577,9 +585,9 @@
           <div class="item">
             <div class="item-top">
               <span>🎮 게임 · 미니앱 스토어</span>
-              <span class="pill pill-blue">스토어 5종 게시 · 오늘 10:00 추가 3종+신규 후보 대기</span>
+              <span class="pill pill-green">스토어 미니앱 11종 게시 완료 · 12-25 하루 8연타 완료</span>
             </div>
-            <div class="item-desc">미니앱 스토어에 5종이 게시 중이며, 오늘(12-25) 10:00 추가 3종 게시와 신규 후보 검증이 대기 중입니다. 매일 10:00·15:00 AI 회의실 자동 점검과 16:00 4자 회의도 정상 운영 중입니다.</div>
+            <div class="item-desc">미니앱 스토어에 11종이 게시 완료된 상태입니다. 12-25 하루에 신규 6종 게시와 업데이트 2건을 묶어 8연타를 모두 마쳤습니다. 매일 10:00·15:00 게임 회의실 자동 점검과 16:00 4자 회의도 정상 운영 중입니다.</div>
           </div>
 
           <div class="item">
@@ -587,10 +595,10 @@
               <span>🎁 리워드 · 설문 대행</span>
               <span class="pill pill-green">매일 08:00 브리핑</span>
             </div>
-            <div class="item-desc">매일 아침 08:00 브리핑에서 마감 임박 무료 설문·퀴즈를 골라 대신 응모하고 결과를 보고합니다. 비용이 드는 응모나 상세 주소·출생연도가 필요한 건은 건너뜁니다. 오늘 12-25도 무료·로그인 없는 공공 설문 2건을 제출 완료했습니다.</div>
+            <div class="item-desc">매일 아침 08:00 브리핑에서 마감 임박 무료 설문·퀴즈를 골라 대신 응모하고 결과를 보고합니다. 비용이 드는 응모나 상세 주소·출생연도가 필요한 건은 건너뜁니다. 오늘 12-26도 무료·로그인 없는 공공 설문 2건을 제출 완료했습니다.</div>
           </div>
         </div>
-        <div class="note">자동화 현황은 2026-12-25 08:00 기준입니다. 채널이 늘거나 줄면 이 숫자와 시간을 그대로 바꿔 반영합니다.</div>
+        <div class="note">자동화 현황은 2026-12-26 08:00 기준입니다. 채널이 늘거나 줄면 이 숫자와 시간을 그대로 바꿔 반영합니다.</div>
       </article>
 
       <article class="card full" id="card-leverage" data-cat="leverage">
